@@ -91,11 +91,13 @@ struct EditorView: View {
                 Color.black
                 if model.previewData != nil {
                     HDRImageView(heifData: model.previewData)
+                    .frame(maxWidth:.infinity,maxHeight:.infinity)
                 } else {
                     ProgressView().tint(.white)
                 }
             }
             .aspectRatio(3.0/2.0, contentMode: .fit)
+            .frame(minHeight:0,maxWidth:.infinity,maxHeight:.infinity)
             .clipped()
 
             VStack(spacing: 12) {
