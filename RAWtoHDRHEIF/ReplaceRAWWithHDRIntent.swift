@@ -27,15 +27,11 @@ struct ReplaceRAWWithHDRIntent: AppIntent {
     var photo: IntentFile
 
     @Parameter(title: "元のRAWを削除", default: true)
-    var deleteOriginal: Bool
+    var deleteOriginal: Bool; @Parameter(title: "露出補正 (EV)", default: 0.0) var exposure: Double; @Parameter(title: "HDRヘッドルーム (EV)", default: 1.0) var hdrHeadroom: Double
 
     func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog {
-        let heif = try await Task.detached(priority: .userInitiated) {
-            try HDRPipeline.encodeHEIF(
-                rawData: photo.data,
-                quality: ConvertOptions().quality,
-                applyColorCorrection: true
-            )
+        let data = photo.data; let settings = ConversionSettings(exposure: exposure, hdrHeadroom: hdrHeadroom); let heif = try await Task.detached(priority: .userInitiated) {
+            try RAWConverter.shared.encodeHEIF(data: data, settings: settings)
         }.value
 
         let exifDate = Self.exifCreationDate(from: photo.data)
