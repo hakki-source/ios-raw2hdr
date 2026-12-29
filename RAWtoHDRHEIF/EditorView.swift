@@ -97,7 +97,7 @@ struct EditorView: View {
                 }
             }
             .aspectRatio(3.0/2.0, contentMode: .fit)
-            .frame(minHeight:0,maxWidth:.infinity,maxHeight:.infinity)
+            .frame(maxWidth:.infinity,minHeight:0,maxHeight:.infinity)
             .clipped()
 
             VStack(spacing: 12) {
