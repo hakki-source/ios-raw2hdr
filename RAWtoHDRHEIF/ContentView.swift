@@ -11,7 +11,7 @@ struct ContentView: View {
     }
 
     @State private var batchPicks: [PhotosPickerItem] = []
-    @State private var singleData: Data?
+    @State private var singleData: Data?; @State private var sourceLocalIdentifier: String?
     @State private var loadingPick = false
     @State private var loadError: String?
 
@@ -55,7 +55,7 @@ struct ContentView: View {
             .padding(.vertical)
             .navigationTitle("RAW HDR")
             .navigationDestination(item: $singleData) { data in
-                EditorView(data: data)
+                EditorView(data: data, sourceLocalIdentifier: sourceLocalIdentifier)
             }
             .navigationDestination(isPresented: Binding(
                 get: { !batchPicks.isEmpty },
@@ -82,7 +82,7 @@ struct ContentView: View {
                         loadError = ConvertError.noPickerData.localizedDescription
                         return
                     }
-                    singleData = data
+                    sourceLocalIdentifier = item.itemIdentifier; singleData = data
                 } catch {
                     loadError = error.localizedDescription
                 }
