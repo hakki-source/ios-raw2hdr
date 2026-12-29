@@ -22,7 +22,7 @@
     <string>1</string>
     <key>LSRequiresIPhoneOS</key>
     <true/>
-    <key>NSPhotoLibraryAddUsageDescription</key>
+    <key>NSPhotoLibraryUsageDescription</key><string>元の写真の日時・位置情報・アルバム所属を変換後の HEIF に引き継ぐために写真ライブラリへアクセスします。</string><key>NSPhotoLibraryAddUsageDescription</key>
     <string>需要写入相册以保存转换后的 HEIF 照片。</string>
     <key>UILaunchScreen</key>
     <dict/>
