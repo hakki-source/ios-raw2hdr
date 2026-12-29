@@ -17,12 +17,12 @@ final class EditorModel: ObservableObject {
         case done
     }
 
-    private let data: Data
+    private let data: Data; private let sourceLocalIdentifier: String?
     private var rawFilter: CIRAWFilter?
     private var previewTask: Task<Void, Never>?
 
-    init(data: Data) {
-        self.data = data
+    init(data: Data, sourceLocalIdentifier: String? = nil) {
+        self.data = data; self.sourceLocalIdentifier = sourceLocalIdentifier
     }
 
     func loadFilter() {
@@ -69,7 +69,7 @@ final class EditorModel: ObservableObject {
                 try RAWConverter.shared.encodeHEIF(data: data, settings: settings)
             }.value
             saveState = .saving
-            try await PhotoLibrarySaver.save(heifData: heif)
+            try await PhotoLibrarySaver.save(heifData: heif, originalLocalIdentifier: sourceLocalIdentifier)
             saveState = .done
         } catch {
             saveState = .idle
@@ -81,8 +81,8 @@ final class EditorModel: ObservableObject {
 struct EditorView: View {
     @StateObject private var model: EditorModel
 
-    init(data: Data) {
-        _model = StateObject(wrappedValue: EditorModel(data: data))
+    init(data: Data, sourceLocalIdentifier: String? = nil) {
+        _model = StateObject(wrappedValue: EditorModel(data: data, sourceLocalIdentifier: sourceLocalIdentifier))
     }
 
     var body: some View {
