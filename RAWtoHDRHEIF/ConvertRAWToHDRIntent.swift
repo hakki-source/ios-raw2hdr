@@ -19,8 +19,8 @@ struct ConvertRAWToHDRIntent: AppIntent {
 
     func perform() async throws -> some IntentResult & ReturnsValue<IntentFile> {
         var settings = ConversionSettings.default
-        settings.exposure = Float(exposure)
-        settings.hdrHeadroom = Float(hdrHeadroom)
+        settings.exposure= Float(min(max(exposure, -2), 2))
+        settings.hdrHeadroom = Float(min(max(hdrHeadroom, 0), 2))
 
         let data = file.data
         let heif = try await Task.detached(priority: .userInitiated) {
