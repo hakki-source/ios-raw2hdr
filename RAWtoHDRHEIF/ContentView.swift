@@ -82,7 +82,7 @@ struct ContentView: View {
                         loadError = ConvertError.noPickerData.localizedDescription
                         return
                     }
-                    sourceLocalIdentifier = item.itemIdentifier; singleData = data
+                    sourceLocalIdentifier = pick.itemIdentifier; singleData = data
                 } catch {
                     loadError = error.localizedDescription
                 }
