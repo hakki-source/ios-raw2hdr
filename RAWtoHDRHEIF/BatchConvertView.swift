@@ -70,7 +70,7 @@ final class BatchModel: ObservableObject {
             let heif = try await Task.detached(priority: .userInitiated) {
                 try RAWConverter.shared.encodeHEIF(data: data, settings: settings)
             }.value
-            try await PhotoLibrarySaver.save(heifData: heif)
+            try await PhotoLibrarySaver.save(heifData: heif, originalLocalIdentifier: pick.itemIdentifier)
             await MainActor.run {
                 guard index < items.count else { return }
                 items[index].status = .saved
